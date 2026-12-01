@@ -5,3 +5,6 @@ node_modules/
 .venv/
 venv/
 .DS_Store
+/dre/package.json
+/dre/package-lock.json
+/test_audio.py
