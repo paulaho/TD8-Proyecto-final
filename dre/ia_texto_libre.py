@@ -343,7 +343,7 @@ def _armar_especificacion_niveles(nivel_inicial: int) -> str:
 def generar_batch_texto_libre(estado, nivel_inicial: int = 1, categoria: str = "familia"):
     """
     Genera 3 situaciones para el juego de Contraargumento.
-    La dificultad está estrictamente determinada por los 3 niveles consecutivos [nivel_inicial .. nivel_inicial+4].
+    La dificultad está estrictamente determinada por los 3 niveles consecutivos [nivel_inicial .. nivel_inicial+2].
     El perfil_contexto solo se usa para personalizar el ámbito cotidiano.
     """
     contexto = estado.get("perfil_contexto", {})
@@ -433,7 +433,7 @@ def generar_batch_texto_libre(estado, nivel_inicial: int = 1, categoria: str = "
 def generar_batch_texto_libre_adaptativo(historial_texto, estado, nivel_inicial: int = 1, categoria: str = "familia"):
     """
     Genera 3 situaciones adaptadas al desempeño previo en el juego de Contraargumento.
-    IMPORTANTE: La dificultad está fijada estrictamente por los niveles [nivel_inicial .. nivel_inicial+4].
+    IMPORTANTE: La dificultad está fijada estrictamente por los niveles [nivel_inicial .. nivel_inicial+2].
     El historial solo orienta temas, focos y qué fallas o ángulos reforzar, NUNCA altera la dificultad ni el perfil.
     """
     contexto = estado.get("perfil_contexto", {})
@@ -558,7 +558,7 @@ def _armar_instrucciones_fallas(frena_set: Set[str], señala_set: Set[str]) -> s
 
 def evaluar_batch_texto_libre(ejercicios: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
     """
-    Evalúa en 1 sola llamada batch a Gemini las 5 tuplas completas.
+    Evalúa en 1 sola llamada batch a Gemini las 3 tuplas completas.
     Calcula en Python 'resultado' ("pasa" o "frena") y ajusta el prefijo.
     """
     if len(ejercicios) != 3:

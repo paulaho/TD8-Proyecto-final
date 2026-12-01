@@ -552,21 +552,20 @@ def main(page: ft.Page):
         "realizo_test_inicial": False,  # <-- TEMP TEST
         "perfil_contexto": {},          # <-- TEMP TEST
         # --- MODO TEXTO LIBRE / CONTRAARGUMENTO ---
-        "_tl_batches_queue": [],        # cola de batches pre-generados (lista de listas de 5 situaciones)
-        "_tl_batch_actual": [],         # batch en juego (5 situaciones con metadatos)
+        "_tl_batches_queue": [],  # cola de batches pre-generados de 3 situaciones
+        "_tl_batch_actual": [],   # batch en juego (3 situaciones con metadatos)
         "_tl_batch_generando": False,   # lock para no generar dos veces en paralelo
         "_tl_batches_jugados": 0,       # contador absoluto de batches completados
         "_tl_siguiente_nivel_a_generar": 1, # próximo nivel global consecutivo a generar
         "_tl_historial": [],            # historial de desempeño adaptativo (últimas 15)
-        "_tl_contraargumentos": [""] * 5,
-        "_tl_emociones": [""] * 5,
-        "_tl_nuevos_reappraisals": [""] * 5,
-        "_tl_correcciones": [],         # correcciones de la IA
-        "_tl_intentos": [1] * 5,        # cantidad de intentos (1..3)
-        "_tl_resultados": [""] * 5,     # "pasa", "frena", "avanzó con ejemplo"
-        "_tl_fallas": [[] for _ in range(5)], # fallas detectadas por situación
-        "_tl_ejemplos": [None] * 5,     # ejemplos modelo si llegó a 3er intento
-        "_tl_vio_tutorial": False,
+        "_tl_contraargumentos": [""] * 3,
+        "_tl_emociones": [""] * 3,
+        "_tl_nuevos_reappraisals": [""] * 3,
+        "_tl_correcciones": [],
+        "_tl_intentos": [1] * 3,
+        "_tl_resultados": [""] * 3,
+        "_tl_fallas": [[] for _ in range(3)],
+        "_tl_ejemplos": [None] * 3,        "_tl_vio_tutorial": False,
         "_tl_batch_finalizado": False,  # flag para evitar doble guardado de sesión
         "_tl_categoria_actual": "familia", # categoría activa del modo escritura
         "_tl_sesion_id_actual": None,    # id de la fila en Supabase de la sesión actual
@@ -4253,12 +4252,12 @@ def main(page: ft.Page):
 
     def mostrar_situacion_texto_libre(indice):
         """
-        Flujo secuencial por situación (0 a 4):
+        Flujo secuencial por situación (0 a 2):
         1. Paso A (Situación): Muestra la Situación con Nivel y scaffolding. Botón: "Ver Reappraisal"
         2. Paso B (Reappraisal 1): Muestra Situación + Reappraisal 1 (dado por la app). Botón: "Escribir Contraargumento"
         3. Paso C (Contraargumento): Muestra Situación + Reappraisal 1 + Campo libre para Contraargumento (con pistas/guías según banda). Botón: "Registrar Emoción y Nuevo Reappraisal"
         4. Paso D (Emoción + Nuevo Reappraisal / Reappraisal 2): Muestra Situación + Reappraisal 1 + Contraargumento (visible) + Campo Emoción + Campo Nuevo Reappraisal (con ángulo pedido en Fase 2).
-           Botón: "Siguiente Situación" (o "Finalizar y Evaluar" si es la 5ª).
+           Botón: "Siguiente Situación" (o "Finalizar y Evaluar" si es la última).
         """
         situacion = estado["_tl_batch_actual"][indice]
         nivel = situacion.get("nivel", indice + 1)
@@ -4297,7 +4296,7 @@ def main(page: ft.Page):
                     font_family=MENTO_FUENTE,
                 ),
                 ft.Text(
-                    f"Situación {indice + 1} de 5",
+                    f"Situación {indice + 1} de {len(estado['_tl_batch_actual'])}",
                     size=13,
                     color=COLOR_TEXTO_SUAVE,
                     text_align=ft.TextAlign.CENTER,
@@ -4750,8 +4749,9 @@ def main(page: ft.Page):
                     )
                 )
 
-                es_ultimo = (indice == 4)
-                txt_boton = "Finalizar y Evaluar" if es_ultimo else f"Siguiente Situación ({indice + 2}/5) →"
+                total_situaciones = len(estado["_tl_batch_actual"])
+                es_ultimo = (indice == total_situaciones - 1)
+                txt_boton = "Finalizar y Evaluar" if es_ultimo else f"Siguiente Situación ({indice + 2}/{total_situaciones}) →"
 
                 def _avanzar_situacion(e):
                     emo_text = val_emocion["valor"].strip()

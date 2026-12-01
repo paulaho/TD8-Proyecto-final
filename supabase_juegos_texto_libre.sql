@@ -7,25 +7,25 @@ create table if not exists sesiones_texto_libre (
     usuario_id bigint not null references usuarios_regulacion(id),
     fecha timestamptz not null default now(),
 
-    categoria text not null default 'familia',  -- por ahora solo 'familia'
+    categoria text not null default 'familia',  -- categoría del ejercicio
 
-    -- Las 5 situaciones generadas por la IA para esta sesión
+    -- Las 3 situaciones generadas por la IA para esta sesión
     -- Cada item: { "situacion": str, "reappraisal_inicial": str }
     situaciones jsonb not null,
 
-    -- Los 5 contraargumentos escritos por el usuario
+    -- Los 3 contraargumentos escritos por el usuario
     -- Array de strings
     fase1_respuestas jsonb not null,
 
-    -- Las 5 emociones registradas por el usuario por cada contraargumento
+    -- Las 3 emociones registradas por el usuario por cada contraargumento
     -- Array de strings
     emociones jsonb,
 
-    -- Los 5 nuevos reappraisals escritos por el usuario (Reappraisal 2)
+    -- Los 3 nuevos reappraisals escritos por el usuario (Reappraisal 2)
     -- Array de strings
     fase2_respuestas jsonb not null,
 
-    -- Las 5 correcciones de la IA
+    -- Las 3 correcciones de la IA
     -- Cada item: { "feedback": str }
     correcciones jsonb not null
 );
